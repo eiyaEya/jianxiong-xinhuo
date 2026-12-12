@@ -1,0 +1,17 @@
+*
+!/.gitignore
+!/README.md
+!/docs/
+!/docs/.nojekyll
+!/docs/index.html
+!/docs/collection.js
+!/docs/museum.css
+!/docs/museum.js
+!/docs/bronze.js
+!/docs/assets/
+!/docs/assets/*.webp
+!/docs/assets/*.woff2
+!/docs/assets/bust.js
+!/docs/assets/qr.js
+!/docs/assets/college.svg
+!/docs/assets/OFL.txt
