@@ -94,7 +94,7 @@
         <div>
           <div class="eyebrow">序厅</div><h2>走近健雄</h2>
           <p>吴健雄，江苏太仓人，实验物理学家、东南大学杰出校友。1934 年，她毕业于国立中央大学物理系。二十二年后，她和同事在一间低温实验室里，用钴-60 衰变中电子飞出的方向，检验了一条曾被视为理所当然的定律。</p>
-          <p>从金陵求学到远渡重洋，从实验室到母校讲坛，十幅历史照片串起她的一生。七十年后，六位吴院青年也从各自的专业出发，写下他们对求真的理解。</p>
+          <p>从金陵求学到远渡重洋，从实验室到母校讲坛，十幅历史照片串起她的一生。七十年后，<span class="essay-count"></span> 位吴院青年也从各自的专业出发，写下他们对求真的理解。</p>
           <button class="text-link" id="read-preface">阅读展览前言</button>
         </div>
       </div>
@@ -126,7 +126,16 @@
     <section class="room paper" id="voices">
       <div class="frame">
         <div class="heading"><div class="eyebrow">对话</div><h2>青年说健雄</h2><p>一位科学家，多个学科的青春回答。</p></div>
-        <div class="letters"><div id="authors" aria-label="选择心得作者"></div><article id="reading" aria-live="polite"></article></div>
+        <div class="letters">
+          <div id="authors" role="group" aria-label="选择心得作者"></div>
+          <article id="reading" aria-live="polite">
+            <div class="byline"><small></small><span id="position"></span></div>
+            <h3></h3>
+            <blockquote></blockquote>
+            <p></p>
+            <aside><strong>共读一问</strong><span></span></aside>
+          </article>
+        </div>
         <div class="more"><strong>学院官网 · 延伸阅读</strong>
           <a href="https://wjx.seu.edu.cn/2019/0130/c21239a262697/page.htm" target="_blank" rel="noopener">刘思进：悉心品读《健雄传》，争当优秀健雄人</a>
           <a href="https://wjx.seu.edu.cn/2019/0130/c21239a262696/page.htm" target="_blank" rel="noopener">丁自民：吴健雄先生的中国情结</a>
@@ -156,7 +165,7 @@
           <div class="books"><h3>共读书目</h3>
             <h4>《物理科学的第一夫人——吴健雄》</h4><p>江才健 著 · 从传记走近实验室之外的吴健雄，回望她在求学、科研和家庭间的选择。</p>
             <h4>《Beta Decay》</h4><p>吴健雄、史蒂文·莫什科夫斯基 合著 · 进阶阅读。循着 β 衰变的实验方法，了解怎样从测量结果检验物理理论。</p>
-            <details><summary>读书沙龙 · 共读提纲</summary><p>先读「勇破成规，改写物理」，再对读徐亚鲁、朱祎伦的心得。实验仪器的校准与模型评测有哪些相通之处？请各举一个足以推翻自己原有结论的例子。</p><a class="text-link" href="#voices">读六篇青年心得</a></details>
+            <details><summary>读书沙龙 · 共读提纲</summary><p>先读「勇破成规，改写物理」，再对读徐亚鲁、朱祎伦的心得。实验仪器的校准与模型评测有哪些相通之处？请各举一个足以推翻自己原有结论的例子。</p><a class="text-link" href="#voices">读 <span class="essay-count"></span> 篇青年心得</a></details>
           </div>
           <div class="courses"><h3>科普课程库</h3><p class="note">根据活动记录与教案整理的五则课堂实践建议</p><div id="lessons"></div></div>
           <div class="challenge"><div><h3>健雄知识问答</h3><p>从金陵求学到钴-60 实验，五道题重温展览中的关键时刻。</p></div><button class="btn primary" id="quiz">开始答题</button></div>

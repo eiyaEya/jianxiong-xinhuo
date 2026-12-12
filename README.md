@@ -8,9 +8,9 @@ A digital exhibition marking 70 years since the breakthrough in Chien-Shiung Wu�
 
 ## Status and features / 项目状态与功能
 
-The static exhibition includes a 3D bronze bust, ten archival photographs across five chapters, six student essays, community science activities and a quiz.
+The static exhibition includes a 3D bronze bust, ten archival photographs across five chapters, 27 student essays, community science activities and a quiz.
 
-静态展馆收录交互式三维铜像、五章十幅历史照片、六篇学生心得、社区科普实践与知识问答。
+静态展馆收录交互式三维铜像、五章十幅历史照片、27 篇学生心得、社区科普实践与知识问答。
 
 ## Quick start / 快速开始
 
@@ -30,9 +30,9 @@ Use a modern browser. Without WebGL, the bust is shown as a still image. Externa
 
 ## Validation / 验证
 
-Open `#chapter-3` and check that 1956 is selected. Switch between all six authors in `#voices`. Check the QR codes on the target network before printing.
+Open `#chapter-3` and check that 1956 is selected. Switch between all 27 authors in `#voices`. Check the QR codes on the target network before printing.
 
-打开 `#chapter-3` 检查是否选中 1956 年，在 `#voices` 切换六位作者。印刷前请在实际观展网络下逐一扫码测试。
+打开 `#chapter-3` 检查是否选中 1956 年，在 `#voices` 切换 27 位作者。印刷前请在实际观展网络下逐一扫码测试。
 
 ## Data and license / 数据与许可
 

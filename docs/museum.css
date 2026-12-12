@@ -138,16 +138,19 @@ figcaption em{font:normal .95em Georgia,serif;margin-left:10px}
 #spirit{margin:5rem auto 1.5rem;border-block:1px solid #ecce944d;display:grid;grid-template-columns:repeat(6,1fr);text-align:center}
 #spirit button{font:600 1.24rem var(--serif);padding:1.25em 0;letter-spacing:.2em;position:relative;color:#f8e4c3}
 #spirit button[aria-pressed=true],#spirit button:hover{background:linear-gradient(0deg,#efbb6729,transparent);box-shadow:inset 0 -2px #f0c689;color:#ffdb97}
-.letters{display:grid;grid-template-columns:25% minmax(0,1fr);gap:6%;align-items:start}
-#authors{display:grid;border-top:var(--border)}
-#authors button{display:flex;align-items:center;justify-content:space-between;padding:1.9rem 1.35rem;border-bottom:var(--border);gap:8px}
-#authors strong{font:600 1.26rem var(--serif);letter-spacing:.08em;flex:none}
-#authors span,#reading small{font-size:.9rem;letter-spacing:.12em;color:#8f6341}
+.letters{--serif:"Songti SC",STZhongsong,"Noto Serif CJK SC",SimSun,serif;display:grid;grid-template-columns:32% minmax(0,1fr);gap:4%;align-items:start}
+#authors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:var(--border)}
+#authors button{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.7rem 0;border-bottom:var(--border);gap:5px}
+#authors strong{font:600 1.1rem var(--serif);letter-spacing:.06em}
+#authors span{font-size:.83rem;color:#805838}
+.byline{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#8f6341;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.byline small,#position{font-size:.9rem}
 #authors button:hover{color:var(--wine);background:#f7eddc}
 #authors button[aria-pressed=true]{background:var(--wine);color:#fff3dc}
 #authors button[aria-pressed=true] span{color:var(--gold)}
 #reading{padding:5% 7%;background:#fffcf6;box-shadow:0 10px 35px #5229160c,4px 4px #efe5d7;border:var(--border);border-top:3px solid #af8045}
 #reading h3{margin-top:.35em}
+#reading p{white-space:pre-line}
 blockquote{font-size:1.16rem;line-height:1.85;margin:1.45em 0;padding:0 0 0 1em;color:#93592a;border-left:2px solid #b99458}
 aside{border-top:var(--border);margin-top:1.8em;padding-top:1.3em;line-height:1.85;color:#634e42}
 aside strong{display:inline-block;color:var(--wine);margin-right:1em}
@@ -230,9 +233,6 @@ dialog::backdrop{background:#210403cc;backdrop-filter:blur(6px)}
   .actions .btn{min-width:9.2em;padding:0 1em}
   .dedication{letter-spacing:.04em}
   .frame{width:88%}
-  .letters{grid-template-columns:28% minmax(0,1fr);gap:4%}
-  #authors button{padding:1.6rem 1rem}
-  #authors strong{font-size:1.07rem}
   .experiment,.introduction{gap:5%}
   .orbit{width:111%;inset:-5.5%}
 }
@@ -253,9 +253,9 @@ dialog::backdrop{background:#210403cc;backdrop-filter:blur(6px)}
   .experiment,.introduction{grid-template-columns:auto;gap:42px}
   .introduction figure,.experiment figure{width:min(100%,540px);margin:auto}
   .letters{display:block}
-  #authors{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:20px}
-  #authors button{flex-direction:column;justify-content:center;padding:16px 0}
-  #authors span{letter-spacing:0;font-size:.83rem}
+  #authors{grid-template-columns:repeat(9,minmax(0,1fr));margin-bottom:20px}
+  #authors button{min-height:44px;padding:8px 0}
+  #authors span{display:none}
   .scroll{display:none}
   .frame{width:90%}
 }
@@ -306,10 +306,8 @@ dialog::backdrop{background:#210403cc;backdrop-filter:blur(6px)}
   #meaning{min-height:6em}
   .letters{margin:0 -1vw}
   .more{display:grid}
-  #authors{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -2vw 20px}
-  #authors button{gap:5px;padding:14px 0}
+  #authors{grid-template-columns:repeat(5,minmax(0,1fr));margin:0 -2vw 20px}
   #authors strong{font-size:.98rem;letter-spacing:0}
-  #authors span{font-size:.78rem}
   #reading{padding:26px 6%}
   #reading h3{font-size:1.24rem}
   blockquote{font-size:1.02rem}
@@ -326,7 +324,7 @@ dialog::backdrop{background:#210403cc;backdrop-filter:blur(6px)}
   .subtitle{font-size:5.5vw}
   .dedication{font-size:3.56vw}
   .timeline button{font-size:3.43vw}
-  #authors span{font-size:.75rem;letter-spacing:-.05em}
+  #authors{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:760px) and (max-height:735px) and (orientation:portrait){
   #home{padding:calc(var(--bar) + 14px) 0 14px}

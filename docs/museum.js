@@ -138,23 +138,23 @@ spirit.innerHTML = values.map(([label]) => `<button>${label}</button>`).join('')
 });
 spirit.children[2].click();
 
-const themes = [
-  ['信息工程','从精密实验到信息报国','科研价值正在于把每一步追清楚、把结论做实。','两次测试的信号不同，怎样判断差异来自被测对象，还是来自仪器本身？'],
-  ['人工智能','在技术浪潮中坚守求真精神','不盲目追逐榜单分数，而要敢于质疑既有假设、推敲每处细节','当模型的榜单分数提高，哪些证据能说明它也更可靠了？'],
-  ['计算机科学','在算法探索中敢于质疑','耐心从程序代码中溯源底层逻辑，并主动向师长请教、与同门探讨。','优化算法遇到瓶颈时，你会先检查哪一条习以为常的假设？'],
-  ['理工学科','大胆假设，小心求证','既要敢于突破固有认知，也要沉心打磨每一处细节','实验结果和预期相反时，你会怎样设计下一次验证？'],
-  ['电气工程','将专业理想融入国家能源事业','深耕电力领域，结合时代特征，以专业本领服务国家能源事业发展。','当真实电网与仿真环境不一致，怎样检验方案是否值得信任？'],
-  ['工科','把专业所长对接国家需求','科研之路少有捷径，既要沉下心打磨技术、严谨求证，也要树立报国志向。','从你正在研究的一项技术出发，它能解决谁的难题？你会怎样验证它在实际场景中有效？']
-];
 const authors = select('#authors');
-const names = letters.map(text => text.split('：')[0]);
-authors.innerHTML = themes.map(([subject], index) => `<button><strong>${names[index]}</strong><span>${subject}</span></button>`).join('');
-[...authors.children].forEach((button,index) => button.onclick = () => {
-  highlight(authors,index);
-  const [subject,title,quote,question] = themes[index];
-  const text = letters[index].slice(names[index].length+1);
-  select('#reading').innerHTML = `<small>${subject} · ${names[index]}</small><h3>${title}</h3>
-    <blockquote>${quote}</blockquote><p>${text}</p><aside><strong>共读一问</strong>${question}</aside>`;
+document.querySelectorAll('.essay-count').forEach(count => count.textContent = letters.length);
+letters.forEach(({name, subject, title, quote, body, question}, index) => {
+  const button = document.createElement('button');
+  button.innerHTML = '<strong></strong><span></span>';
+  button.querySelector('strong').textContent = name;
+  button.querySelector('span').textContent = subject;
+  button.onclick = () => {
+    highlight(authors, index);
+    select('#reading small').textContent = `${subject} · ${name}`;
+    select('#position').textContent = `${index + 1} / ${letters.length}`;
+    select('#reading h3').textContent = title;
+    select('#reading blockquote').textContent = quote;
+    select('#reading p').textContent = body;
+    select('#reading aside span').textContent = question;
+  };
+  authors.append(button);
 });
 authors.firstElementChild.click();
 
