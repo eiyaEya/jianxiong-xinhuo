@@ -32,6 +32,10 @@ Open `docs/index.html` on the `codex/initial-import` publishing branch. No build
 
 新增共读文章时在 `letters` 末尾按现有字段追加，核对署名与授权。姓名用作单篇链接的标识，同名文章需先区分署名。数量与前后篇链接自动更新。实践记录、课程与题目分别在 [docs/museum.js](docs/museum.js) 的 `events`、`lessons`、`questionBank` 中。
 
+Keep semesters and activities in `events` newest first. Each entry contains the photo filename stem, date, title, location, photo description, introduction and remaining paragraphs. Leave the location empty if unconfirmed. For a text cover, leave the photo field empty and use a question as the description.
+
+践行篇的 `events` 按学期分组，学期与活动都从新到旧排列。每场依次填写照片文件名（不含 `.webp`）、活动日期、标题、地点、图片说明、导读及后续各段。地点未确认就留空。没有现场照时将文件名留空，在图片说明处填写一个课堂问题作封面。切换学期后核对场次，并逐一打开实录检查图文。
+
 题库共 20 道题，开始或重答时随机抽取 5 道，单轮内不重复。每题依次填写题干、三个选项、正确选项序号（从 0 开始）和解析。调整题库或课程数量后，同步更新 [docs/index.html](docs/index.html) 中的介绍。
 
 ## Files and requirements / 文件与环境
