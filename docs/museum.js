@@ -7,6 +7,13 @@ const rooms = links.map(link => select(link.hash));
 const panel = select('#panel');
 const content = select('#panel-content');
 
+const edition = editions[homeEdition];
+select('.years span').textContent = edition.label;
+select('.years em').textContent = edition.period;
+select('.dedication').textContent = edition.description;
+select('#featured').href = edition.target;
+select('#featured span').textContent = edition.action;
+
 function openPanel(title, body, type = '') {
   panel.className = type;
   content.innerHTML = `<h2 id="panel-title" tabindex="-1">${title}</h2>${body}`;
@@ -34,7 +41,8 @@ document.addEventListener('click', event => {
 });
 function navigate() {
   topbar.classList.toggle('solid', scrollY > 35);
-  const current = rooms.findLastIndex(room => room.getBoundingClientRect().top < innerHeight * .4);
+  const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const current = bottom ? rooms.length - 1 : rooms.findLastIndex(room => room.getBoundingClientRect().top < innerHeight * .4);
   links.forEach((link, index) => {
     if (index === current) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
@@ -76,35 +84,28 @@ document.onfullscreenchange = () => {
   full.querySelector('use').setAttribute('href', active ? '#less' : '#expand');
 };
 
-const chapters = [
-  ['1912','风华卓然，立志求学'], ['1936','潜心格物，探微求真'], ['1956','勇破成规，改写物理'],
-  ['1975','卓越建树，誉满寰宇'], ['1992','心系家国，薪火相传']
-];
-const photos = [
-  ['portrait','科学巨匠，百世流芳','工作中的吴健雄'],
-  ['family','求学金陵，矢志科学','吴健雄早年与亲友合影'],
-  ['curie','远渡重洋，逐梦科学','1939 年，吴健雄与艾芙·居里合影'],
-  ['lab','精研微观，开拓前沿','吴健雄在实验室'],
-  ['ambler','不畏权威，勇于质疑','吴健雄与安布勒在低温实验装置旁'],
-  ['press','历史一刻，改写物理','1957 年，宇称不守恒实验新闻发布会'],
-  ['princeton','巾帼不让，开创先河','1958 年，吴健雄获普林斯顿大学荣誉博士学位'],
-  ['medal','功勋卓著，誉满寰宇','1976 年，福特总统向吴健雄颁授国家科学奖章'],
-  ['zhou','身居海外，心系祖国','1973 年，周恩来接见吴健雄、袁家骝夫妇'],
-  ['alumni','情牵东南，薪火相传','吴健雄与母校师生']
-];
 const timeline = select('.timeline');
-timeline.innerHTML = chapters.map(([year,title]) => `<button><strong>${year}</strong><span>${title.replace('，','<br>')}</span></button>`).join('');
+timeline.innerHTML = chapters.map(([year,,event]) => `<button><strong>${year}</strong><span>${event}</span></button>`).join('');
 function highlight(group, current) {
   [...group.children].forEach((button, index) => button.setAttribute('aria-pressed', String(index === current)));
 }
 function chapter(index) {
   highlight(timeline, index);
+  const [,name,,source,url] = chapters[index];
+  select('.chapter-title span').textContent = '第' + '一二三四五'[index] + '章';
+  select('.chapter-title h3').textContent = name;
+  select('#source').textContent = source;
+  select('#source').href = url;
+  const next = select('#next-chapter');
+  next.href = index < chapters.length-1 ? '#chapter-' + (index+2) : '#science';
+  next.textContent = index < chapters.length-1 ? '下一章' : '读懂实验';
   const start = index * 2;
-  select('.exposure').innerHTML = photos.slice(start, start+2).map(([file,title,caption], side) => `
-    <article><button class="photo" aria-label="放大查看：${caption}"><img src="assets/${file}.webp" alt="${caption}" loading="lazy"><svg><use href="#zoom"/></svg></button>
-    <h3>${title}</h3><p>${histories[start+side]}</p></article>`).join('');
+  select('#original').onclick = () => openPanel(name, histories.slice(start,start+2).map(text => `<p>${text}</p>`).join(''));
+  select('.exposure').innerHTML = photos.slice(start, start+2).map(([file,caption,title,story]) => `
+    <article><figure><button class="photo" aria-label="放大查看：${caption}"><img src="assets/${file}.webp" alt="${caption}" loading="lazy"><svg><use href="#zoom"/></svg></button>
+    <figcaption>${caption}</figcaption></figure><h4>${title}</h4><p>${story}</p></article>`).join('');
   document.querySelectorAll('.photo').forEach((button, side) => {
-    const [file,,caption] = photos[start+side];
+    const [file,caption] = photos[start+side];
     button.onclick = () => openPanel(caption, `<img src="assets/${file}.webp" alt="${caption}">`, 'preview');
   });
 }
@@ -112,15 +113,7 @@ function chapter(index) {
   chapter(index);
   history.replaceState(null, '', `#chapter-${index+1}`);
 });
-function visitChapter() {
-  const match = location.hash.match(/^#chapter-([1-5])$/);
-  if (!match) return;
-  chapter(Number(match[1])-1);
-  select('#history').scrollIntoView({behavior:'instant'});
-}
 chapter(0);
-window.addEventListener('hashchange', visitChapter);
-window.addEventListener('load', visitChapter);
 
 const values = [
   ['爱国','重回金陵讲学、为家乡兴学，吴健雄把对故土的牵挂落在一代代青年人的成长上。'],
@@ -139,24 +132,54 @@ spirit.innerHTML = values.map(([label]) => `<button>${label}</button>`).join('')
 spirit.children[2].click();
 
 const authors = select('#authors');
+const essayLink = name => '#voice-' + encodeURIComponent(name);
+function readEssay(index) {
+  const {name, subject, title, quote, body, question} = letters[index];
+  highlight(authors, index);
+  select('#reading small').textContent = `${subject} · ${name}`;
+  select('#position').textContent = `${index + 1} / ${letters.length}`;
+  select('#reading h3').textContent = title;
+  select('#reading blockquote').textContent = quote;
+  select('#reading p').textContent = body;
+  select('#reading aside span').textContent = question;
+  const previous = select('#previous-essay');
+  const next = select('#next-essay');
+  previous.hidden = index === 0;
+  next.hidden = index === letters.length-1;
+  if (!previous.hidden) previous.href = essayLink(letters[index-1].name);
+  if (!next.hidden) next.href = essayLink(letters[index+1].name);
+}
 document.querySelectorAll('.essay-count').forEach(count => count.textContent = letters.length);
-letters.forEach(({name, subject, title, quote, body, question}, index) => {
+letters.forEach(({name, subject}, index) => {
   const button = document.createElement('button');
   button.innerHTML = '<strong></strong><span></span>';
   button.querySelector('strong').textContent = name;
   button.querySelector('span').textContent = subject;
   button.onclick = () => {
-    highlight(authors, index);
-    select('#reading small').textContent = `${subject} · ${name}`;
-    select('#position').textContent = `${index + 1} / ${letters.length}`;
-    select('#reading h3').textContent = title;
-    select('#reading blockquote').textContent = quote;
-    select('#reading p').textContent = body;
-    select('#reading aside span').textContent = question;
+    readEssay(index);
+    history.replaceState(null, '', essayLink(name));
+    if (matchMedia('(max-width:920px)').matches || select('#reading').getBoundingClientRect().top < topbar.offsetHeight) {
+      select('#reading').scrollIntoView();
+    }
   };
   authors.append(button);
 });
-authors.firstElementChild.click();
+readEssay(0);
+
+function visitEntry() {
+  const match = location.hash.match(/^#chapter-([1-5])$/);
+  if (match) {
+    chapter(Number(match[1])-1);
+    select('#history').scrollIntoView({behavior:'instant'});
+  } else if (location.hash.startsWith('#voice-')) {
+    const index = letters.findIndex(({name}) => essayLink(name) === location.hash);
+    if (index < 0) return;
+    readEssay(index);
+    select('#reading').scrollIntoView({behavior:'instant'});
+  }
+}
+window.addEventListener('hashchange', visitEntry);
+window.addEventListener('load', visitEntry);
 
 const events = [
   ['art','2026年10月11日','五彩童心，红韵同行','东南社区','第一党支部、第二党支部、健雄书院党支部与 615254、61525C 团支部在殷巷党群服务中心布置五个体验摊位，吸引百余名青少年及家长参与。','在“植物拓印”摊位，孩子们把叶片的纹理留在书签上。从一片叶子开始，志愿者带孩子们观察平时不易留意的细节。'],
@@ -208,16 +231,30 @@ function ask(index, score) {
 }
 select('#quiz').onclick = () => ask(0,0);
 
-const entries = [['展馆首页',''],['展板 1 · 展览前言','#preface'],...chapters.map(([,name],index) => [`展板 ${index+2} · ${name}`,`#chapter-${index+1}`])];
+const entries = [
+  ['平台首页',''],['展板 1 · 展览前言','#preface'],
+  ...chapters.map(([,name],index) => [`展板 ${index+2} · ${name}`,`#chapter-${index+1}`]),
+  ['科学探索','#science'],['青年共读','#voices'],['科普实践','#practice'],['学习资源','#learn']
+];
 function localOnly(url) {
   return !['http:','https:'].includes(url.protocol) || ['localhost','0.0.0.0','[::1]','127.0.0.1'].includes(url.hostname);
 }
 let address = localOnly(location) ? '' : location.origin + location.pathname;
 function share() {
-  openPanel('扫码观展',`<label>参观入口<select id="destination">${entries.map(([label]) => `<option>${label}</option>`).join('')}</select></label>
-    <div id="code"><canvas aria-label="观展二维码"></canvas><p></p><a class="text-link" download>保存二维码</a></div>
+  const targets = entries.slice();
+  let current = select('#nav [aria-current]').hash;
+  if (current === '#preface' && select('#history').getBoundingClientRect().top < innerHeight * .4) {
+    current = '#chapter-' + (1 + [...timeline.children].findIndex(button => button.ariaPressed === 'true'));
+  }
+  if (current === '#voices') {
+    const name = select('#authors [aria-pressed=true] strong').textContent;
+    targets.push([`共读 · ${name}`,essayLink(name)]);
+    if (select('#reading').getBoundingClientRect().top < innerHeight * .4) current = essayLink(name);
+  }
+  openPanel('扫码分享',`<label>分享内容<select id="destination">${targets.map(([label,hash]) => `<option ${hash === current ? 'selected' : ''}>${label}</option>`).join('')}</select></label>
+    <div id="code"><canvas aria-label="分享二维码"></canvas><p></p><a class="text-link" download>保存二维码</a></div>
     <p id="hint" class="note" role="status"></p>
-    <details ${address ? '' : 'open'}><summary>设置展馆网址</summary><label>展馆首页地址<input type="url" placeholder="https://" maxlength="680"></label></details>`,'sharing');
+    <details ${address ? '' : 'open'}><summary>设置平台网址</summary><label>平台首页地址<input type="url" placeholder="https://" maxlength="680"></label></details>`,'sharing');
   const field = content.querySelector('input');
   const destination = select('#destination');
   field.value = address;
@@ -232,12 +269,12 @@ function share() {
     let base;
     try { base = new URL(field.value); } catch { base = null; }
     if (!base || localOnly(base) || base.username || base.password || base.href.length > 750) {
-      hint.textContent = '请输入手机可以访问的 HTTP 或 HTTPS 展馆地址。';
+      hint.textContent = '请输入手机可以访问的 HTTP 或 HTTPS 平台地址。';
       return;
     }
     base.hash = '';
     address = base.href;
-    const [label,hash] = entries[destination.selectedIndex];
+    const [label,hash] = targets[destination.selectedIndex];
     const target = address + hash;
     const matrix = qrcode(0,'M');
     matrix.addData(target);
@@ -260,7 +297,7 @@ function share() {
     download.href = canvas.toDataURL();
     download.download = `健雄薪火-${label}.png`;
     code.hidden = false;
-    hint.textContent = /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(base.hostname) ? '现场预览码 · 手机需连接同一局域网。请保持服务窗口开启，正式印刷前请换为部署地址。' : '手机扫码进入所选展厅。展板印刷前，请先用手机实测网址。';
+    hint.textContent = /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(base.hostname) ? '现场预览码 · 手机需连接同一局域网。请保持服务窗口开启，正式印刷前请换为部署地址。' : '手机扫码打开所选内容。展板印刷前，请先用手机实测网址。';
   }
   destination.onchange = generate;
   field.oninput = generate;

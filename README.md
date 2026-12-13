@@ -1,22 +1,36 @@
-# Chien-Shiung Wu Digital Exhibition / 健雄薪火 · 吴健雄科学家精神数字展馆
+# Chien-Shiung Wu Learning Platform / 健雄薪火 · 吴健雄科学家精神学习平台
 
-A digital exhibition marking 70 years since the breakthrough in Chien-Shiung Wu’s parity experiment.
+A collection of photographs, research papers, student essays and science outreach activities. The current feature marks 70 years since the breakthrough in Chien-Shiung Wu’s parity experiment.
 
-东南大学吴健雄学院第一党支部主办，纪念吴健雄宇称不守恒实验取得重大突破 70 周年。
+东南大学吴健雄学院第一党支部主办。平台常设生平图展、科学探索、青年共读、科普实践和学习资源。本期首页为纪念吴健雄宇称不守恒实验取得重大突破 70 周年图片展。
 
-**[Visit the exhibition / 进入展馆](https://eiyaeya.github.io/jianxiong-xinhuo/)**
+**[Visit the platform / 进入平台](https://eiyaeya.github.io/jianxiong-xinhuo/)**
 
 ## Status and features / 项目状态与功能
 
 The static exhibition includes a 3D bronze bust, ten archival photographs across five chapters, 27 student essays, community science activities and a quiz.
 
-静态展馆收录交互式三维铜像、五章十幅历史照片、27 篇学生心得、社区科普实践与知识问答。
+平台收录交互式三维铜像、五章十幅历史照片、27 篇学生心得、社区科普实践与知识问答。图录导读与原展板分开，学习资源可直接打开原始论文、实验记录和校史资料。
 
 ## Quick start / 快速开始
 
 Open `docs/index.html` on the `codex/initial-import` publishing branch. No build or package installation is required. GitHub Pages serves its `/docs` directory.
 
 在发布分支 `codex/initial-import` 打开 `docs/index.html`，无需构建或安装依赖。GitHub Pages 使用该分支的 `/docs` 目录。
+
+## 维护首页与栏目
+
+编辑 [docs/collection.js](docs/collection.js) 开头的 `homeEdition`。保留 `'exhibition'` 展示纪念图片展，改为 `'daily'` 切到日常共读。更换专题时，复制 `editions` 内的一组内容，换一个名称，再把 `homeEdition` 设为该名称。每次更改后打开首页和主按钮检查结果。
+
+| 设置 | 含义 |
+| --- | --- |
+| `label`、`period` | 题签与年份。年份可留空字符串 |
+| `description` | 主题说明，建议一行 |
+| `action`、`target` | 主按钮文字与跳转位置，可指向 `#preface`、`#chapter-3`、`#science`、`#voices`、`#practice` 或 `#learn` |
+
+首页手动切换，原展板的 `#preface` 与 `#chapter-1` 至 `#chapter-5` 保持不变。请保留 `chapters` 和 `photos` 的顺序，每章对应两幅照片。原展板文字在 `foreword` 和 `histories` 中。
+
+新增共读文章时在 `letters` 末尾按现有字段追加，核对署名与授权。姓名用作单篇链接的标识，同名文章需先区分署名。数量与前后篇链接自动更新。实践记录、课程与题目分别在 [docs/museum.js](docs/museum.js) 的 `events`、`lessons`、`quiz` 中。更新活动时请同步核对 [docs/index.html](docs/index.html) 中的学期、统计范围与课程数量。
 
 ## Files and requirements / 文件与环境
 
