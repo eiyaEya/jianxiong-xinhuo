@@ -195,14 +195,6 @@ summary:after{content:'+';position:absolute;right:4px;top:50%;transform:translat
 details[open] summary:after{content:'−'}
 details p,details .text-link{margin:0 0 1.5em}
 summary:hover,details[open] summary{color:var(--wine)}
-.numbers{margin-top:3.75rem;border-top:var(--border)}
-.numbers summary{font:600 1.22rem var(--serif);color:var(--wine)}
-.numbers summary span{margin-left:18px;color:#8c6c50;font:400 .9rem sans-serif}
-table{width:100%;text-align:center;border-collapse:collapse;margin:26px 0 15px;font-variant-numeric:tabular-nums}
-caption{font-weight:600;padding:0 0 15px}
-td,th{padding:12px 4px;border-bottom:var(--border)}
-thead{background:#791921;color:#f9ebd6}
-tfoot{background:#bd96551c;color:#771117}
 .resources h3{padding-bottom:15px;border-bottom:1px solid #af874f}
 .books p{margin:.6em 0 1em}
 .books details{border-top:var(--border);margin-top:1.7em}
@@ -362,9 +354,6 @@ dialog::backdrop{background:#210403cc;backdrop-filter:blur(6px)}
   #reading{padding:26px 6%}
   #reading h3{font-size:1.24rem}
   blockquote{font-size:1.02rem}
-  .numbers summary{font-size:1.02rem}
-  .numbers summary span{display:none}
-  table{font-size:.85rem}
   .challenge{display:block;background-size:cover;padding:28px}
   .challenge .btn{margin-top:20px}
   footer{flex-direction:column;gap:24px}

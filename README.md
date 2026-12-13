@@ -30,7 +30,9 @@ Open `docs/index.html` on the `codex/initial-import` publishing branch. No build
 
 首页手动切换，原展板的 `#preface` 与 `#chapter-1` 至 `#chapter-5` 保持不变。请保留 `chapters` 和 `photos` 的顺序，每章对应两幅照片。原展板文字在 `foreword` 和 `histories` 中。
 
-新增共读文章时在 `letters` 末尾按现有字段追加，核对署名与授权。姓名用作单篇链接的标识，同名文章需先区分署名。数量与前后篇链接自动更新。实践记录、课程与题目分别在 [docs/museum.js](docs/museum.js) 的 `events`、`lessons`、`quiz` 中。更新活动时请同步核对 [docs/index.html](docs/index.html) 中的学期、统计范围与课程数量。
+新增共读文章时在 `letters` 末尾按现有字段追加，核对署名与授权。姓名用作单篇链接的标识，同名文章需先区分署名。数量与前后篇链接自动更新。实践记录、课程与题目分别在 [docs/museum.js](docs/museum.js) 的 `events`、`lessons`、`questionBank` 中。
+
+题库共 20 道题，开始或重答时随机抽取 5 道，单轮内不重复。每题依次填写题干、三个选项、正确选项序号（从 0 开始）和解析。调整题库或课程数量后，同步更新 [docs/index.html](docs/index.html) 中的介绍。
 
 ## Files and requirements / 文件与环境
 
