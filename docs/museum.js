@@ -85,13 +85,13 @@ document.onfullscreenchange = () => {
 };
 
 const timeline = select('.timeline');
-timeline.innerHTML = chapters.map(([year,,event]) => `<button><strong>${year}</strong><span>${event}</span></button>`).join('');
+timeline.innerHTML = chapters.map(([year,name]) => `<button><strong>${year}</strong><span>${name}</span></button>`).join('');
 function highlight(group, current) {
   [...group.children].forEach((button, index) => button.setAttribute('aria-pressed', String(index === current)));
 }
 function chapter(index) {
   highlight(timeline, index);
-  const [,name,,source,url] = chapters[index];
+  const [,name,source,url] = chapters[index];
   select('.chapter-title span').textContent = '第' + '一二三四五'[index] + '章';
   select('.chapter-title h3').textContent = name;
   select('#source').textContent = source;

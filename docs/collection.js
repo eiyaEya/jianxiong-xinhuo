@@ -15,11 +15,11 @@ const editions = {
 
 // 章节顺序与六张实体展板的二维码对应。年份标示生平节点，照片另附图注。
 const chapters = [
-  ['1912','风华卓然，立志求学','生于浏河','吴健雄学院 · 生平记述','https://wjx.seu.edu.cn/_s196/2018/1201/c21239a253381/page.psp'],
-  ['1936','潜心格物，探微求真','赴美求学','居里博物馆 · 伯克利合影档案','https://curiotheque.musee.curie.fr/s/fr/item/16740'],
-  ['1956','勇破成规，改写物理','实验突破','美国国家标准与技术研究院 · 实验档案','https://www.nist.gov/pml/fall-parity/reversal-parity-law-nuclear-physics'],
-  ['1975','卓越建树，誉满寰宇','出任会长','美国国家科学基金会 · 授奖记录','https://www.nsf.gov/honorary-awards/national-medal-science/recipients/chien-shiung-wu'],
-  ['1992','心系家国，薪火相传','重返母校','东南大学 · 吴健雄纪念馆','https://chien-shiungwu.seu.edu.cn/2013/1111/c7071a67223/pagem.htm']
+  ['1912','风华卓然，立志求学','吴健雄学院 · 生平记述','https://wjx.seu.edu.cn/_s196/2018/1201/c21239a253381/page.psp'],
+  ['1936','潜心格物，探微求真','居里博物馆 · 伯克利合影档案','https://curiotheque.musee.curie.fr/s/fr/item/16740'],
+  ['1956','勇破成规，改写物理','美国国家标准与技术研究院 · 实验档案','https://www.nist.gov/pml/fall-parity/reversal-parity-law-nuclear-physics'],
+  ['1975','卓越建树，誉满寰宇','美国国家科学基金会 · 授奖记录','https://www.nsf.gov/honorary-awards/national-medal-science/recipients/chien-shiung-wu'],
+  ['1992','心系家国，薪火相传','东南大学 · 吴健雄纪念馆','https://chien-shiungwu.seu.edu.cn/2013/1111/c7071a67223/pagem.htm']
 ];
 const photos = [
   ['portrait','工作中的吴健雄','从浏河到物理学前沿','1912 年 5 月 31 日，吴健雄出生在江苏太仓浏河镇。四十多年后，她和同事用钴-60 原子核衰变时放出的电子，检验了微观世界能否分辨左右。'],

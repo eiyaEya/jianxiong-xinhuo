@@ -249,6 +249,7 @@ dialog::backdrop{background:#210403cc;backdrop-filter:blur(6px)}
   .controls{top:calc(100% + 2svh)}
 }
 @media (max-width:1100px){
+  .timeline button span{max-width:5em}
   #topbar{padding:0 4%}
   nav{gap:1.65vw;letter-spacing:.04em}
   .tools .share span{display:none}
